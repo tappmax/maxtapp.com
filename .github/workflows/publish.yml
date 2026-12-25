@@ -35,6 +35,7 @@ jobs:
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
           SITE_BASE_PATH: ${{ vars.SITE_BASE_PATH || '/maxtapp.com' }}
+          PUBLIC_ADOBE_FONTS_KIT_ID: ${{ vars.ADOBE_FONTS_KIT_ID }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

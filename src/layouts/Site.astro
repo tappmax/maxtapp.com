@@ -12,6 +12,10 @@ interface Props {
 const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(canonicalPath(Astro.url.pathname), Astro.site);
 const preview = import.meta.env.BASE_URL !== '/';
+const fontProject = import.meta.env.PUBLIC_ADOBE_FONTS_KIT_ID?.trim();
+if (fontProject && !/^[a-z0-9]+$/i.test(fontProject)) {
+  throw new Error('Set PUBLIC_ADOBE_FONTS_KIT_ID to the Adobe Fonts Web Project ID.');
+}
 ---
 <!doctype html>
 <html lang="en">
@@ -20,6 +24,7 @@ const preview = import.meta.env.BASE_URL !== '/';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#151618" />
+    {fontProject && <link rel="stylesheet" href={`https://use.typekit.net/${fontProject}.css`} />}
     {(noindex || preview) && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={sitePath('/favicon.svg')} type="image/svg+xml" />
