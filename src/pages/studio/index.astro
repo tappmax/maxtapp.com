@@ -1,0 +1,15 @@
+---
+import Site from '../../layouts/Site.astro';
+import { EntryList } from '../../components/EntryList';
+import { entryHref, formatDate, getPublishedEntries } from '../../lib/content';
+import { sitePath } from '../../lib/paths';
+
+const entries = await getPublishedEntries('studio');
+---
+<Site title="Studio · Max Tapp" description="Drum recordings and videos from Max Tapp." noindex={entries.length === 0}>
+  <h1>Studio</h1>
+  <EntryList empty="No studio posts yet." entries={entries.map(({ id, data }) => ({
+    href: sitePath(entryHref('studio', id)), title: data.title, description: data.description,
+    date: data.date.toISOString().slice(0, 10), displayDate: formatDate(data.date),
+  }))} />
+</Site>

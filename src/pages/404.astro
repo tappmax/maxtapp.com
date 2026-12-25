@@ -1,0 +1,8 @@
+---
+import Site from '../layouts/Site.astro';
+import { sitePath } from '../lib/paths';
+---
+<Site title="Page not found · Max Tapp" description="The page you requested couldn’t be found." noindex>
+  <h1>Page not found</h1>
+  <p><a href={sitePath('/')}>Back to the home page</a></p>
+</Site>

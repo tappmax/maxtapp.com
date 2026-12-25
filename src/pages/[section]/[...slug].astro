@@ -1,0 +1,47 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import { formatDate, getPublishedEntries } from '../../lib/content';
+import { sitePath } from '../../lib/paths';
+
+const sections = { projects: 'Projects', journal: 'Journal', studio: 'Studio' } as const;
+type Section = keyof typeof sections;
+type Entry = CollectionEntry<Section>;
+
+export async function getStaticPaths() {
+  const collections = ['projects', 'journal', 'studio'] as const;
+  const entries = (await Promise.all(collections.map(getPublishedEntries))).flat();
+  return entries.map((entry) => ({
+    params: { section: entry.collection, slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: Entry };
+const { data, collection } = entry;
+const { Content } = await render(entry);
+const links = entry.collection === 'projects' ? [
+  { label: 'GitHub repository', url: entry.data.githubUrl },
+  { label: 'Download', url: entry.data.downloadUrl },
+] : entry.collection === 'studio' ? [
+  { label: 'YouTube', url: entry.data.youtubeUrl },
+  { label: 'Instagram', url: entry.data.instagramUrl },
+  { label: 'Buy', url: entry.data.purchaseUrl },
+] : [];
+---
+<Site title={`${data.title} · Max Tapp`} description={data.description}>
+  <article>
+    <a class="back-link" href={sitePath(`/${collection}/`)}>{sections[collection]}</a>
+    <header>
+      <p class="page-meta"><time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time></p>
+      <h1>{data.title}</h1>
+      <p class="muted">{data.description}</p>
+      {links.some(({ url }) => url) && (
+        <nav class="inline-links" aria-label="Entry links">
+          {links.map(({ label, url }) => url && <a href={url}>{label}</a>)}
+        </nav>
+      )}
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+</Site>

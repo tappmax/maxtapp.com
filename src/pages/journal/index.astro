@@ -1,0 +1,16 @@
+---
+import Site from '../../layouts/Site.astro';
+import { EntryList } from '../../components/EntryList';
+import { entryHref, formatDate, getPublishedEntries } from '../../lib/content';
+import { sitePath } from '../../lib/paths';
+
+const entries = await getPublishedEntries('journal');
+---
+<Site title="Journal · Max Tapp" description="Writing and build notes by Max Tapp.">
+  <h1>Journal</h1>
+  <EntryList empty="No posts yet." entries={entries.map(({ id, data }) => ({
+    href: sitePath(entryHref('journal', id)), title: data.title, description: data.description,
+    date: data.date.toISOString().slice(0, 10), displayDate: formatDate(data.date),
+  }))} />
+  <p class="follow-up"><a href={sitePath('/rss.xml')}>RSS feed</a></p>
+</Site>

@@ -1,0 +1,48 @@
+:root {
+  color-scheme: dark;
+  background: #151618;
+  color: #ededef;
+  font: 1rem/1.65 system-ui, sans-serif;
+  --muted: #b6b8be;
+  --border: #373940;
+  --accent: #b6cdff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { min-height: 100dvh; display: flex; flex-direction: column; margin: 0; }
+main { flex: 1; padding-block: clamp(42px, 9vw, 100px); }
+.wrap { width: min(100% - 40px, 660px); margin-inline: auto; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { margin: 0 0 22px; font-size: clamp(2.5rem, 8vw, 4rem); letter-spacing: -.06em; overflow-wrap: anywhere; }
+p { margin-block: 0 1em; }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:hover { color: white; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+img { display: block; max-width: 100%; height: auto; }
+
+.site-header { border-bottom: 1px solid var(--border); }
+.header-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 12px; }
+.header-nav a { display: inline-flex; min-height: 40px; align-items: center; }
+.header-nav a { color: inherit; text-decoration: none; }
+.header-nav a:hover, .header-nav a[aria-current]:not(.brand) { text-decoration: underline; }
+.brand { font-weight: 700; }
+.inline-links { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+.inline-links a { display: inline-block; padding-block: 6px; }
+
+.intro { max-width: 49ch; color: var(--muted); font-size: clamp(1.15rem, 2.8vw, 1.32rem); }
+.muted, .entry-list p, time { color: var(--muted); }
+.follow-up, .prose { margin-top: 22px; }
+.prose { overflow-wrap: anywhere; }
+.prose pre { overflow: auto; padding: 14px; background: #202126; }
+.prose blockquote { margin-inline: 0; padding-inline-start: 16px; border-inline-start: 2px solid var(--border); }
+.prose iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
+.entry-list { list-style: none; margin: 0; padding: 0; }
+.entry-list li { border-top: 1px solid var(--border); padding-block: 17px; }
+.entry-list h2 { margin: 0 0 6px; font-size: 1.25rem; }
+.entry-list p { margin-bottom: 4px; }
+time { font-size: .875rem; }
+.back-link { display: inline-block; margin-bottom: 20px; }
+.page-meta { margin-bottom: 10px; }
+
+.skip-link { position: absolute; top: 8px; left: 8px; padding: 8px 12px; background: #202126; transform: translateY(-150%); }
+.skip-link:focus { transform: none; }

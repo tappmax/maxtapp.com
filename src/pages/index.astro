@@ -1,0 +1,16 @@
+---
+import Site from '../layouts/Site.astro';
+import { profile } from '../lib/profile';
+---
+<Site title="Max Tapp · Developer & Drummer" description="Max Tapp’s personal site for software projects, writing, and drumming.">
+  <h1>Max Tapp</h1>
+  <div class="intro">
+    <p>I’m a developer, designer, and drummer. I make software and games, and this is where I keep the projects and notes I want to share.</p>
+  </div>
+  <nav class="inline-links" aria-label="Find me online" id="contact">
+    <a href={profile.github}>GitHub</a>
+    <a href={profile.linkedIn}>LinkedIn</a>
+    <a href={`mailto:${profile.email}`}>Email</a>
+    {profile.resume && <a href={profile.resume}>Résumé</a>}
+  </nav>
+</Site>

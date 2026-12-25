@@ -1,0 +1,17 @@
+---
+import Site from '../../layouts/Site.astro';
+import { EntryList } from '../../components/EntryList';
+import { entryHref, formatDate, getPublishedEntries } from '../../lib/content';
+import { sitePath } from '../../lib/paths';
+import { profile } from '../../lib/profile';
+
+const entries = await getPublishedEntries('projects');
+---
+<Site title="Projects · Max Tapp" description="Software and games by Max Tapp, with links to source and downloads.">
+  <h1>Projects</h1>
+  <EntryList empty="I’ll add projects here when they’re ready to share." entries={entries.map(({ id, data }) => ({
+    href: sitePath(entryHref('projects', id)), title: data.title, description: data.description,
+    date: data.date.toISOString().slice(0, 10), displayDate: formatDate(data.date),
+  }))} />
+  <p class="follow-up"><a href={profile.github}>Browse my GitHub</a></p>
+</Site>
