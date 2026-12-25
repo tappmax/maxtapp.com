@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import { formatDate, getPublishedEntries } from '../../lib/content';
+import { getEntryPublication } from '../../lib/entry-publication';
 import { sitePath } from '../../lib/paths';
 
 const sections = { projects: 'Projects', journal: 'Journal', studio: 'Studio' } as const;
@@ -20,14 +21,15 @@ export async function getStaticPaths() {
 const { entry } = Astro.props as { entry: Entry };
 const { data, collection } = entry;
 const { Content } = await render(entry);
+const publication = collection === 'projects' ? undefined : getEntryPublication(collection, entry.id);
 const links = entry.collection === 'projects' ? [
   { label: 'GitHub repository', url: entry.data.githubUrl },
   { label: 'Download', url: entry.data.downloadUrl },
-] : entry.collection === 'studio' ? [
-  { label: 'YouTube', url: entry.data.youtubeUrl },
-  { label: 'Instagram', url: entry.data.instagramUrl },
-  { label: 'Buy', url: entry.data.purchaseUrl },
-] : [];
+] : [
+  { label: 'YouTube', url: publication?.youtube?.publishedUrl ?? entry.data.youtubeUrl },
+  { label: 'Instagram', url: publication?.instagram?.publishedUrl ?? entry.data.instagramUrl },
+  { label: 'Buy', url: entry.collection === 'studio' ? entry.data.purchaseUrl : undefined },
+];
 ---
 <Site title={`${data.title} · Max Tapp`} description={data.description}>
   <article>

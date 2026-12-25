@@ -1,8 +1,8 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { httpsUrl, socialLinks } from './lib/publication';
 
-const httpsUrl = z.url({ protocol: /^https$/ });
 const fields = {
   title: z.string().trim().min(1),
   description: z.string().trim().min(1),
@@ -21,15 +21,14 @@ const projects = defineCollection({
 
 const journal = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/journal' }),
-  schema: z.object(fields),
+  schema: z.object({ ...fields, ...socialLinks }),
 });
 
 const studio = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/studio' }),
   schema: z.object({
     ...fields,
-    youtubeUrl: httpsUrl.optional(),
-    instagramUrl: httpsUrl.optional(),
+    ...socialLinks,
     purchaseUrl: httpsUrl.optional(),
   }),
 });

@@ -1,0 +1,16 @@
+{
+  "releaseTag": "media-first-drum-clip",
+  "entry": {
+    "collection": "studio",
+    "slug": "first-drum-clip"
+  },
+  "youtube": {
+    "asset": "drum-clip.mp4",
+    "title": "First drum clip",
+    "description": "Notes for the YouTube description."
+  },
+  "instagram": {
+    "asset": "drum-clip-vertical.mp4",
+    "caption": "Caption for Instagram."
+  }
+}
