@@ -6,7 +6,7 @@ Max Tapp’s personal site, built with React, TypeScript, and Astro. It builds t
 
 Use Node.js 24. Run `npm ci`, `npm run dev`, and open the local URL Astro prints. Run `npm run check` and `npm run build` before publishing.
 
-The site uses Mrs Eaves where available. To serve it to all visitors, create an Adobe Fonts Web Project with Mrs Eaves Roman, Italic, Bold, and Bold Italic. Set the GitHub Actions repository variable `ADOBE_FONTS_KIT_ID` to its project ID and trigger a build on `astro-site`. For local previews set `PUBLIC_ADOBE_FONTS_KIT_ID` in `.env`. The fallback stack uses Baskerville and Georgia. [Mrs Eaves on Adobe Fonts](https://fonts.adobe.com/fonts/mrs-eaves)
+The site uses Mr Eaves Sans for body text and Mrs Eaves for headings. The Adobe Fonts Web Project should include the regular, italic, bold, and bold italic styles of both families. Set the GitHub Actions repository variable `ADOBE_FONTS_KIT_ID` to its project ID and trigger a build on `astro-site`. For local previews set `PUBLIC_ADOBE_FONTS_KIT_ID` in `.env`. [Mr Eaves Sans](https://fonts.adobe.com/fonts/mr-eaves-sans) · [Mrs Eaves](https://fonts.adobe.com/fonts/mrs-eaves)
 
 ## Publish from GitHub
 

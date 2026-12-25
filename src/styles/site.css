@@ -2,7 +2,8 @@
   color-scheme: dark;
   background: #151618;
   color: #ededef;
-  font: 1.125rem/1.58 mrs-eaves, 'Mrs Eaves OT', 'Mrs Eaves', Baskerville, 'Baskerville Old Face', Georgia, serif;
+  font: 1.125rem/1.58 mr-eaves-sans, 'Mr Eaves Sans OT', 'Mr Eaves Sans', system-ui, sans-serif;
+  --heading-font: mrs-eaves, 'Mrs Eaves OT', 'Mrs Eaves', Baskerville, 'Baskerville Old Face', Georgia, serif;
   --muted: #b6b8be;
   --border: #373940;
   --accent: #b6cdff;
@@ -12,7 +13,7 @@
 body { min-height: 100dvh; display: flex; flex-direction: column; margin: 0; }
 main { flex: 1; padding-block: clamp(42px, 9vw, 100px); }
 .wrap { width: min(100% - 40px, 660px); margin-inline: auto; }
-h1, h2, h3 { line-height: 1.2; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--heading-font); line-height: 1.2; }
 h1 { margin: 0 0 22px; font-size: clamp(2.5rem, 8vw, 4rem); letter-spacing: -.025em; overflow-wrap: anywhere; }
 p { margin-block: 0 1em; }
 a { color: var(--accent); text-underline-offset: .22em; }
